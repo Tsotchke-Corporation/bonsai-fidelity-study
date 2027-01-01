@@ -81,6 +81,31 @@ def main() -> None:
     _finish_svg(out, "Bonsai-2 and Q8_0 parent rare-feature survival by layer")
     plt.close(fig)
 
+    b25_csv = ROOT / "data/sae_layers_bonsai25_focal.csv"
+    if b25_csv.exists():
+        with b25_csv.open(newline="") as fh:
+            b25_rows = [r for r in csv.DictReader(fh) if r["role"] == "deciding"]
+        b25_layer = [int(r["layer"]) for r in b25_rows]
+        b25_vals = [float(r["bonsai25_survival"]) for r in b25_rows]
+        foc_vals = [float(r["focal_r2_survival_131k"]) for r in b25_rows]
+        fig, ax = plt.subplots(figsize=(9.5, 4.2), layout="constrained")
+        ax.plot(b25_layer, b25_vals, color="#a35220", linewidth=2.1,
+                label="Ternary-Bonsai-2.5-27B (131,070 tok, min 0.697, med 0.787)")
+        ax.plot(b25_layer, foc_vals, color="#185f8f", linewidth=2.1,
+                label="Selenite-Qwen3.8-27B-Focal (130,560 tok, min 0.607, med 0.787)")
+        ax.axhline(0.975, color="#404040", linestyle="--", linewidth=1.2,
+                   label="GeoRefine parent-preservation criterion: 0.975 (both 0/63)")
+        ax.set(xlim=(1, 63), ylim=(0.55, 1.01), xlabel="Residual-stream layer",
+               ylabel="Parent rare-feature survival",
+               title="Matched ~131k FP32 SAE survival: Bonsai-2.5 vs Selenite-Focal (Qwen3.8-27B)")
+        ax.grid(alpha=0.18)
+        ax.legend(loc="lower left", fontsize=8.8, frameon=False)
+        out2 = ROOT / "figures/sae_survival_bonsai25_focal.svg"
+        fig.savefig(out2, format="svg", bbox_inches="tight")
+        fig.savefig(out2.with_suffix(".png"), dpi=180, bbox_inches="tight")
+        _finish_svg(out2, "Matched ~131k FP32 parent rare-feature survival: Bonsai-2.5 vs Selenite-Focal")
+        plt.close(fig)
+
 
 if __name__ == "__main__":
     main()
