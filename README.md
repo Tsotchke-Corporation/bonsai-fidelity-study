@@ -8,6 +8,8 @@ The [report](REPORT.md) compares the July 1-bit and ternary models with their Qw
 
 The [technical supplement](SUPPLEMENT.md) preserves the full set of headline comparison tables and denominator choices for readers who want to audit a number before sharing it.
 
+**Follow-up addendum (1 January 2027):** [Bonsai-2.5 and Selenite-Focal at 27B](BONSAI25_FOCAL.md) adds our evaluation of Prism ML's **Ternary-Bonsai-2.5-27B** (`28a7093cc`) alongside our own sub-8 GiB lossy compression of `Qwen/Qwen3.8-27B`, **[Selenite-Qwen3.8-27B-Focal](https://huggingface.co/Tsotchke-Corporation/Selenite-Qwen3.8-27B-Focal)** ([collection](https://huggingface.co/collections/Tsotchke-Corporation/selenite-qwen38-27b-focal-6b3813e4127ebc96c61b6a05) · [Abliterated-Focal](https://huggingface.co/Tsotchke-Corporation/Selenite-Qwen3.8-27B-Abliterated-Focal) · [Focal-GGUF](https://huggingface.co/Tsotchke-Corporation/Selenite-Qwen3.8-27B-Focal-GGUF)), including matched `~131k` FP32 64-layer SAE curves ([CSV](data/sae_layers_bonsai25_focal.csv) · [figure](figures/sae_survival_bonsai25_focal.svg)) and machine-readable comparison receipts ([JSON](data/bonsai25_focal_comparison.json)).
+
 ![Paired task differences against the BF16 parent, with 95% confidence intervals.](figures/paired_differences.svg)
 
 ## Main findings

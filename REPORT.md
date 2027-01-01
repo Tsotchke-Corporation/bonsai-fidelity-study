@@ -118,3 +118,4 @@ This analysis is independent of Prism ML. We invite corrections to measurements 
 - [Qwen3.8-27B parent](https://huggingface.co/Qwen/Qwen3.8-27B), revision `1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0`.
 - [Prism ML, July ternary model](https://huggingface.co/prism-ml/Ternary-Bonsai-27B-mlx-2bit), revision `70f75f3ad081`.
 - [Prism ML, July 1-bit model](https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit), revision `ef22f239c670`.
+- **Follow-up (1 January 2027):** [Bonsai-2.5 and Selenite-Focal at 27B](BONSAI25_FOCAL.md) — follow-up measurements (not affiliated with Prism ML) of `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` (`28a7093cc`) alongside our sub-8 GiB [Selenite-Qwen3.8-27B-Focal](https://huggingface.co/Tsotchke-Corporation/Selenite-Qwen3.8-27B-Focal) family ([collection](https://huggingface.co/collections/Tsotchke-Corporation/selenite-qwen38-27b-focal-6b3813e4127ebc96c61b6a05)).

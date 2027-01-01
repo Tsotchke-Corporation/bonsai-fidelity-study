@@ -40,3 +40,7 @@ Under the tested thinking-enabled settings, the paired differences on GSM8K, IFE
 ## Why these bars should not be mistaken for universal law
 
 The 0.975 SAE survival and −2.0 pp paired margin are GeoRefine's explicit, conservative rules for a particular **parent-preservation** claim. Another deployment might willingly trade a small or even measurable capability loss for Bonsai-2's large size and speed gains. The proper decision is task-specific and should state that trade. Conversely, “no significant gap” on a handful of benchmarks is not enough to claim losslessness. We publish the thresholds, controls, failures and [item-level outcomes](data/paired_outcomes.csv) so readers can apply a different decision rule without changing the measurements.
+
+## Follow-up: applying the same bar to Bonsai-2.5 and Selenite-Focal
+
+We apply the exact same 0.975 rare-feature bar to both **Ternary-Bonsai-2.5-27B** (`28a7093cc`) and our own sub-8 GiB lossy Research Preview, [Selenite-Qwen3.8-27B-Focal](https://huggingface.co/Tsotchke-Corporation/Selenite-Qwen3.8-27B-Focal). Neither passes: both score **0/63** deciding layers at or above 0.975 on matched ~131k FP32 evaluation (medians tie: 0.78686 Focal vs. 0.78673 Bonsai-2.5; Bonsai-2.5 leads on mean 0.79822 vs. 0.78134, min 0.69666 vs. 0.60717, L64 telemetry 0.55186 vs. 0.44424, and 40 of 63 deciding layers). Full per-layer curves, Tier-1 fidelity comparisons, and downstream receipts live in [BONSAI25_FOCAL.md](BONSAI25_FOCAL.md) and [data/sae_layers_bonsai25_focal.csv](data/sae_layers_bonsai25_focal.csv).

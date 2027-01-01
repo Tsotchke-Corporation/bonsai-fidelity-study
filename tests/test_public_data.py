@@ -83,6 +83,37 @@ class PublicDataTests(unittest.TestCase):
             content = path.read_text()
             self.assertFalse(any(marker in content for marker in forbidden), path.name)
 
+    def test_bonsai25_focal_addendum_sae_and_comparison(self):
+        comp_path = ROOT / "data/bonsai25_focal_comparison.json"
+        self.assertTrue(comp_path.exists(), "missing data/bonsai25_focal_comparison.json")
+        comp = json.loads(comp_path.read_text())
+        self.assertEqual(comp["schema"], "tsotchke.bonsai25_focal_comparison.v1")
+        self.assertFalse(comp["affiliated_with_prism_ml"])
+        self.assertFalse(comp["tier1_parent_fidelity"]["kl_estimators_comparable_as_ratio"])
+
+        csv_path = ROOT / "data/sae_layers_bonsai25_focal.csv"
+        self.assertEqual(hashlib.sha256(csv_path.read_bytes()).hexdigest(),
+                         comp["sae_layers_bonsai25_focal_sha256"])
+        with csv_path.open(newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual([int(r["layer"]) for r in rows], list(range(1, 65)))
+        deciding = [r for r in rows if int(r["layer"]) <= 63]
+        f_vals = [float(r["focal_r2_survival_131k"]) for r in deciding]
+        b_vals = [float(r["bonsai25_survival"]) for r in deciding]
+        sae = comp["sae_matched_131k"]
+        self.assertEqual(sum(v >= 0.975 for v in f_vals), 0)
+        self.assertEqual(sum(v >= 0.975 for v in b_vals), 0)
+        self.assertAlmostEqual(min(f_vals), sae["focal"]["min_l1_63"], places=12)
+        self.assertAlmostEqual(min(b_vals), sae["bonsai25"]["min_l1_63"], places=12)
+        self.assertEqual(sum(f > b for f, b in zip(f_vals, b_vals)), sae["focal_layer_wins_l1_63"])
+        self.assertEqual(sum(b > f for f, b in zip(f_vals, b_vals)), sae["bonsai25_layer_wins_l1_63"])
+        self.assertEqual(sae["focal_layer_wins_l1_63"], 23)
+        self.assertEqual(sae["bonsai25_layer_wins_l1_63"], 40)
+
+        sb = comp["downstream_benchmarks"]["scoreboard_matched_9"]
+        self.assertEqual((sb["focal_ahead"], sb["bonsai25_ahead"]), (2, 7))
+        self.assertNotIn("PENDING", (ROOT / "BONSAI25_FOCAL.md").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
